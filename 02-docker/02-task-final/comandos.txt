@@ -1,0 +1,43 @@
+Luis Henrique Amorim da Silva - 26/10/2026
+
+Tutorial "Run a container":
+
+# Comando utilizado para realizar o download da imagem do Docker Hub
+docker pull docker/welcome-to-docker
+
+# Comando utilizado para iniciar um container da imagem criada pelo comando acima
+docker run --detach --name welcome --publish 8080:80 docker/welcome-to-docker
+
+# Comando utilizado para remover apenas o container criado
+docker rm --force welcome
+
+
+Tutorial "Run an application stack"
+
+# Comando utilizado para clonar o projeto (Após clonar, mover os arquivos (menos o .git) para a pasta "02-task-final")
+git clone https://github.com/docker/getting-started-todo-app
+
+# Comando utilizado para ler o arquivo compose.yaml e iniciar os serviços
+docker compose up --build --detach
+
+# Comando utilizado para ver os containers inicializados pelo compose
+docker compose ps
+
+
+Tutorial "Build an image"
+
+# Comando utilizado para criar uma imagem docker, utilizando meu usuário no lugar de "YOUR_DOCKER_USERNAME"
+docker build --tag YOUR_DOCKER_USERNAME/getting-started-todo-app .
+
+# Comando utilizado para criar um container a partir da imagem criada anteriormente acima, utilizando meu usuário no lugar de "YOUR_DOCKER_USERNAME"
+docker run --detach --name todo --publish 8080:3000 YOUR_DOCKER_USERNAME/getting-started-todo-app
+
+
+Tutorial "Share the image"
+
+# Depois de criar um repositório publico no Docker Hub
+# Comando utilizado para logar no seu usuário do Docker
+docker login
+
+# Comando utilizado para fazer o upload da imagem para o repositório no Docker Hub, criado anteriormente, utilizando meu usuário no lugar de "YOUR_DOCKER_USERNAME"
+docker push YOUR_DOCKER_USERNAME/getting-started-todo-app
