@@ -41,3 +41,12 @@ docker login
 
 # Comando utilizado para fazer o upload da imagem para o repositório no Docker Hub, criado anteriormente, utilizando meu usuário no lugar de "YOUR_DOCKER_USERNAME"
 docker push YOUR_DOCKER_USERNAME/getting-started-todo-app
+
+
+Tutorial "Clean up"
+
+# Comando utilizado para forçar a parada e a exclusão imediata do container
+docker rm --force todo
+
+# Comando utilizado para parar e remover todos os containeres e redes do projeto em execução
+docker compose down --volumes
