@@ -14,17 +14,19 @@ public class Guerreiro extends Personagem {
     @Override
     public void receberDano(int dano) {
         if (dano > getArmaduraExtra()) {
-            super.receberDano(dano);
+            int vidaRestante =  getVida() - dano;
+            setVida(vidaRestante);
         } else {
-            int danoAbsorvido = dano * (porcentagemDanoAbsorvido / 100);
+            int danoAbsorvido = (dano * porcentagemDanoAbsorvido) / 100;
             int danoRecebido = dano - danoAbsorvido;
-            super.receberDano(danoRecebido);
+            int vidaRestante =  getVida() - danoRecebido;
+            setVida(vidaRestante);
         }
     }
 
     @Override
-    public void atacar(int dano) {
-        super.atacar(dano);
+    public int atacar(int dano) {
+        return dano;
     }
 
     public int getArmaduraExtra() {

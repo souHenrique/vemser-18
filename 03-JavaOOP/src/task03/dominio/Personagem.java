@@ -13,14 +13,12 @@ public class Personagem {
     }
 
     public void receberDano(int dano) {
-        this.vida -= dano;
-        if (getVida() < 0) {
-            System.out.println("Você morreu!");
-        }
+        int vidaRestante =  getVida() - dano;
+        setVida(vidaRestante);
     }
 
-    public void atacar(int dano) {
-        System.out.println("Dano causado: " + dano);
+    public int atacar(int dano) {
+        return dano;
     }
 
     public String getNome() {

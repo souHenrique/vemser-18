@@ -11,13 +11,14 @@ public class Mago extends Personagem {
 
     @Override
     public void receberDano(int dano) {
-        super.receberDano(dano);
+        int vidaRestante =  getVida() - dano;
+        setVida(vidaRestante);
     }
 
     @Override
-    public void atacar(int dano) {
-        super.atacar(dano);
+    public int atacar(int dano) {
         setMana(getMana() - 20);
+        return dano;
     }
 
     public int getMana() {
