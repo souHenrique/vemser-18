@@ -9,6 +9,11 @@ public class ProdutoDigital extends Produto {
         this.tamanhoArquivoMB = tamanhoArquivoMB;
     }
 
+    @Override
+    public double calcularPrecoFinal() {
+        return getPrecoBase() + getTamanhoArquivoMB();
+    }
+
     public double getTamanhoArquivoMB() {
         return tamanhoArquivoMB;
     }

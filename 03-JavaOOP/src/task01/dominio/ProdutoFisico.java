@@ -11,6 +11,11 @@ public class ProdutoFisico extends Produto {
         this.taxaFrete = taxaFrete;
     }
 
+    @Override
+    public double calcularPrecoFinal() {
+        return getPrecoBase() + (getPeso() * getTaxaFrete());
+    }
+
     public double getPeso() {
         return peso;
     }

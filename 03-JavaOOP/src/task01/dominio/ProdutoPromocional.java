@@ -9,6 +9,11 @@ public class ProdutoPromocional extends Produto {
         this.desconto = desconto;
     }
 
+    @Override
+    public double calcularPrecoFinal() {
+        return getPrecoBase() - (getPrecoBase() * (this.desconto / 100));
+    }
+
     public double getDesconto() {
         return desconto;
     }

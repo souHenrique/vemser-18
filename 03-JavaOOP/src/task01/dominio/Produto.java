@@ -10,6 +10,10 @@ public class Produto {
         this.precoBase = precoBase;
     }
 
+    public double calcularPrecoFinal() {
+        return precoBase;
+    }
+
     public String getNome() {
         return nome;
     }
