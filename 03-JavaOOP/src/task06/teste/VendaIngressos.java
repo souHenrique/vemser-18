@@ -53,7 +53,6 @@ public class VendaIngressos {
             }
         }
 
-
         System.out.println("Ingressos vendidos: ");
         for (Ingresso ingresso : ingressos) {
             ingresso.exibirDados();

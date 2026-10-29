@@ -11,16 +11,20 @@ public class ContaBancaria {
         this.saldo = saldo;
     }
 
-    public double depositar(double valorDepositado) {
-        return this.saldo += valorDepositado;
+    public void depositar(double valorDepositado) {
+        this.saldo += valorDepositado;
     }
 
-    public double sacar(double valorSacado) {
-        return this.saldo -= valorSacado;
+    public void sacar(double valorSacado) {
+        this.saldo -= valorSacado;
     }
 
     public double getSaldo() {
         return saldo;
+    }
+
+    protected void setSaldo(double saldo) {
+        this.saldo = saldo;
     }
 
     public String getTitular() {

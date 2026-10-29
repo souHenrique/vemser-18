@@ -24,7 +24,7 @@ public class Banco {
         System.out.println("===================================================");
 
         System.out.println("Saque conta corrente: ");
-        contaCorrente.sacar(1100);
+        contaCorrente.sacar(900);
         System.out.println("Novo saldo conta corrente: " + contaCorrente.getSaldo());
 
         System.out.println("===================================================");
