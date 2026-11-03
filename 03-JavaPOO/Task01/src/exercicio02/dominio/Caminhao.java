@@ -25,6 +25,7 @@ public class Caminhao extends Veiculo {
         System.out.println("Preço base: " + getPrecoBase());
         System.out.println("Capacidade de carga (toneladas): " + getCapacidadeCargaToneladas());
         System.out.println("Quantidade de eixos: " + getQuantidadeEixo());
+        System.out.println("Valor do imposto: R$ " + calcularImposto());
     }
 
     public double getCapacidadeCargaToneladas() {

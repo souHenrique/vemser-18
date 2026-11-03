@@ -38,6 +38,7 @@ public class Carro extends Veiculo {
         System.out.println("Preço base: " + getPrecoBase());
         System.out.println("Quantidade de portas: " + getQuantidadePortas());
         System.out.println("Tem ar condicionado: " + isTemArCondicionado());
+        System.out.println("Valor do imposto: R$ " + calcularImposto());
     }
 
     public int getQuantidadePortas() {
