@@ -11,7 +11,8 @@ public class ProdutoDigital extends Produto {
 
     @Override
     public double calcularPrecoFinal() {
-        return getPrecoBase() + getTamanhoArquivoMB();
+        double taxaDeArmazenamento = getTamanhoArquivoMB() * 0.005;
+        return getPrecoBase() + taxaDeArmazenamento;
     }
 
     public double getTamanhoArquivoMB() {
