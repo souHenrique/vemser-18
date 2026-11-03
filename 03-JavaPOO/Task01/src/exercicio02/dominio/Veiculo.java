@@ -15,7 +15,7 @@ public class Veiculo {
     }
 
     public double calcularImposto() {
-        return precoBase;
+        return getPrecoBase() * 0.05;
     }
 
     public void exibirDados() {

@@ -13,7 +13,7 @@ public class Caminhao extends Veiculo {
 
     @Override
     public double calcularImposto() {
-        return getPrecoBase() + (getCapacidadeCargaToneladas() * getQuantidadeEixo());
+        return (getCapacidadeCargaToneladas() * getQuantidadeEixo()) * 10;
     }
 
     @Override

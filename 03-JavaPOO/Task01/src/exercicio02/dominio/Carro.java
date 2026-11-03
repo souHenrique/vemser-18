@@ -15,16 +15,18 @@ public class Carro extends Veiculo {
     public double calcularImposto() {
         double imposto = 0;
         if (quantidadePortas <= 2) {
+            imposto += (getPrecoBase() * 0.05);
+        } else if (quantidadePortas <= 4){
             imposto += (getPrecoBase() * 0.1);
         } else {
             imposto += (getPrecoBase() * 0.2);
         }
 
         if (temArCondicionado) {
-            imposto += (getPrecoBase() * 0.4);
+            imposto += (getPrecoBase() * 0.2);
         }
 
-        return getPrecoBase() + imposto;
+        return imposto;
     }
 
     @Override
