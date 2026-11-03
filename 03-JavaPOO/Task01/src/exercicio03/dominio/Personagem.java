@@ -15,6 +15,10 @@ public class Personagem {
     public void receberDano(int dano) {
         int vidaRestante =  getVida() - dano;
         setVida(vidaRestante);
+
+        if (getVida() <= 0) {
+            System.out.println(getNome() + " morreu!");
+        }
     }
 
     public int atacar(int dano) {

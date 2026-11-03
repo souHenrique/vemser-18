@@ -17,8 +17,12 @@ public class Mago extends Personagem {
 
     @Override
     public int atacar(int dano) {
-        setMana(getMana() - 20);
-        return dano;
+        if (getMana() <= 0) {
+            return dano / 2;
+        } else {
+            setMana(getMana() - 20);
+            return dano;
+        }
     }
 
     public int getMana() {

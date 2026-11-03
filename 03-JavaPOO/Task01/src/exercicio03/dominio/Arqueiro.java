@@ -10,14 +10,9 @@ public class Arqueiro extends Personagem {
     }
 
     @Override
-    public void receberDano(int dano) {
-        int vidaRestante =  getVida() - dano;
-        setVida(vidaRestante);
-    }
-
-    @Override
     public int atacar(int dano) {
-        if (chanceCritico > 80) {
+        double criticoRandom = Math.random() * 100;
+        if (criticoRandom <= chanceCritico) {
             return dano + 100;
         } else {
             return dano;
