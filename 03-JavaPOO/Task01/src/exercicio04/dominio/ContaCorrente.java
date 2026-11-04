@@ -9,14 +9,9 @@ public class ContaCorrente extends ContaBancaria {
     }
 
     @Override
-    public void depositar(double valorDepositado) {
-        setSaldo(super.getSaldo() + valorDepositado);
-    }
-
-    @Override
     public void sacar(double valorSacado) {
         if (super.getSaldo() - valorSacado >= -limiteSaqueADescoberto) {
-            setSaldo(super.getSaldo() - valorSacado);
+            super.sacar(valorSacado);
         } else {
             System.out.println("Saldo insuficiente");
         }

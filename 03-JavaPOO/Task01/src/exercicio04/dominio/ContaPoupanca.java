@@ -7,20 +7,15 @@ public class ContaPoupanca extends ContaBancaria {
     }
 
     @Override
-    public void depositar(double valorDepositado) {
-        setSaldo(super.getSaldo() + valorDepositado);
-    }
-
-    @Override
     public void sacar(double valorSacado) {
         if (super.getSaldo() < valorSacado) {
             System.out.println("Saldo insuficiente");
         } else {
-            setSaldo(super.getSaldo() - valorSacado);
+            super.sacar(valorSacado);
         }
     }
 
     public void renderRendimento(double taxa) {
-        setSaldo(super.getSaldo() + (super.getSaldo() * (taxa / 100)));
+        super.depositar( super.getSaldo() * (taxa / 100));
     }
 }

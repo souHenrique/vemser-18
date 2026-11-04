@@ -23,10 +23,6 @@ public class ContaBancaria {
         return saldo;
     }
 
-    protected void setSaldo(double saldo) {
-        this.saldo = saldo;
-    }
-
     public String getTitular() {
         return titular;
     }
