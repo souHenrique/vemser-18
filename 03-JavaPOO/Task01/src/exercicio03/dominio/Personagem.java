@@ -17,6 +17,7 @@ public class Personagem {
         setVida(vidaRestante);
 
         if (getVida() <= 0) {
+            setVida(0);
             System.out.println(getNome() + " morreu!");
         }
     }
