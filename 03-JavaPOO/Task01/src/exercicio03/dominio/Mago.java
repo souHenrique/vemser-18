@@ -10,12 +10,6 @@ public class Mago extends Personagem {
     }
 
     @Override
-    public void receberDano(int dano) {
-        int vidaRestante =  getVida() - dano;
-        setVida(vidaRestante);
-    }
-
-    @Override
     public int atacar(int dano) {
         if (getMana() <= 0) {
             return dano / 2;
