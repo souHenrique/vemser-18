@@ -10,49 +10,61 @@ public class GestaoImobiliaria {
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
         Imovel[] portfolio = new Imovel[2];
+        int opcao;
 
-        System.out.println("Cadastrar Apartamento: ");
-        System.out.print("Endereço: " );
-        String endereco1 = input.nextLine();
-        System.out.print("Área total: ");
-        double areaTotal1 = input.nextDouble();
-        input.nextLine();
-        System.out.print("Valor base do aluguel: R$ ");
-        double valorBaseAluguel1 = input.nextDouble();
-        input.nextLine();
-        System.out.print("Número do andar: ");
-        int numeroAndar1 = input.nextInt();
-        input.nextLine();
-        System.out.print("Valor do condomínio: ");
-        int valorCondominio1 = input.nextInt();
-        input.nextLine();
+        for (int i = 0; i < portfolio.length; i++) {
+            while (true) {
+                System.out.println("============================================================");
+                System.out.print("Deseja cadastrar um Apartamento ou uma Casa? [1 - Apartamento] / [2 - Casa]: ");
+                opcao = input.nextInt();
+                input.nextLine();
+                if (opcao == 1 || opcao == 2) {
+                    break;
+                } else {
+                    System.out.println("Opção inválida, tente novamente...");
+                }
+            }
+            if (opcao == 1) {
+                System.out.println("Cadastrar Apartamento: ");
+                System.out.print("Endereço: ");
+                String endereco = input.nextLine();
+                System.out.print("Área total: ");
+                double areaTotal = input.nextDouble();
+                input.nextLine();
+                System.out.print("Valor base do aluguel: R$ ");
+                double valorBaseAluguel = input.nextDouble();
+                input.nextLine();
+                System.out.print("Número do andar: ");
+                int numeroAndar = input.nextInt();
+                input.nextLine();
+                System.out.print("Valor do condomínio: ");
+                double valorCondominio = input.nextDouble();
+                input.nextLine();
 
-        Apartamento apartamento = new Apartamento(endereco1, areaTotal1, valorBaseAluguel1, numeroAndar1, valorCondominio1);
-        portfolio[0] = apartamento;
+                Apartamento apartamento = new Apartamento(endereco, areaTotal, valorBaseAluguel, numeroAndar, valorCondominio);
+                portfolio[i] = apartamento;
+            } else {
+                System.out.println("Cadastrar Casa: ");
+                System.out.print("Endereço: ");
+                String endereco = input.nextLine();
+                System.out.print("Área total: ");
+                double areaTotal = input.nextDouble();
+                input.nextLine();
+                System.out.print("Valor base do aluguel: R$ ");
+                double valorBaseAluguel = input.nextDouble();
+                input.nextLine();
+                System.out.print("Tamanho do quintal: ");
+                double tamanhoQuintal = input.nextDouble();
+                input.nextLine();
+                System.out.print("Possui piscina (true/false): ");
+                boolean possuiPiscina = input.nextBoolean();
+                input.nextLine();
 
+                Casa casa = new Casa(endereco, areaTotal, valorBaseAluguel, tamanhoQuintal, possuiPiscina);
+                portfolio[i] = casa;
+            }
+        }
         System.out.println("===========================================");
-
-        System.out.println("Cadastrar Casa: ");
-        System.out.print("Endereço: " );
-        String endereco2 = input.nextLine();
-        System.out.print("Área total: ");
-        double areaTotal2 = input.nextDouble();
-        input.nextLine();
-        System.out.print("Valor base do aluguel: R$ ");
-        double valorBaseAluguel2 = input.nextDouble();
-        input.nextLine();
-        System.out.print("Tamanho do quintal: ");
-        double tamanhoQuintal2 = input.nextDouble();
-        input.nextLine();
-        System.out.print("Possui piscina (true/false): ");
-        boolean possuiPiscina2 = input.nextBoolean();
-        input.nextLine();
-
-        Casa casa = new Casa(endereco2, areaTotal2, valorBaseAluguel2, tamanhoQuintal2, possuiPiscina2);
-        portfolio[1] = casa;
-
-        System.out.println("===========================================");
-
         System.out.println("Imóveis disponíveis: ");
         System.out.println("===========================================");
         for (Imovel imovel : portfolio) {
