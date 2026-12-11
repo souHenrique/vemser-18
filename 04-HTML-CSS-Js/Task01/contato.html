@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vida + Saúde | Contato</title>
 
-    <link rel="icon" href="img/favicon.svg">
+    <link rel="icon" href="favicon.ico" sizes="32x32">
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" sizes="any">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,8 +65,8 @@
             <form id="formulario">
 
                 <div class="campo">
-                    <label for="nome">Nome (obrigatório):</label>
-                    <input type="text" id="nome" name="nome" autocomplete="nome" minlength="3" required>
+                    <label for="nome">Nome (obrigatório)</label>
+                    <input type="text" id="nome" name="nome" autocomplete="name" minlength="3" required>
                 </div>
 
                 <div class="campo">
@@ -74,9 +75,12 @@
                 </div>
 
                 <div class="campo">
-                    <label for="telefone">Telefone (obrigatório):</label>
-                    <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel" pattern="[0-9]{2}-[0-9]{5}-[0-9]{4}" placeholder="99-99999-9999" required>
-                    <small id="dica-telefone">Digite o DDD e o número, somente números</small>
+                    <label for="telefone">Telefone (obrigatório)</label>
+                    <input type="tel" id="telefone" name="telefone" autocomplete="tel" inputmode="tel"
+                        pattern="[0-9]{11}" aria-describedby="dica-telefone" required>
+                    <small id="dica-telefone">
+                        Digite os 11 dígitos do celular com DDD, sem espaços nem hífens. Exemplo 11912345678.
+                    </small>
                 </div>
 
                 <fieldset>
