@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="48" viewBox="0 0 160 48">
+
+    <rect x="0" y="4" width="40" height="40" rx="8" fill="#166534"></rect>
+
+    <path d="M20 13 V35 M9 24 H31" stroke="white" stroke-width="6"></path>
+
+    <text x="48" y="30" font-family="Arial" font-size="18" font-weight="bold" fill="#075985">
+        Vida+ Saúde
+    </text>
+
+</svg>

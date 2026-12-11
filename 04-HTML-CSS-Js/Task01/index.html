@@ -1,11 +1,110 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Vida + Saúde | Início</title>
+
+    <link rel="icon" href="img/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
 </head>
 <body>
+
+     <a href="#conteudo-principal" class="skip-link">
+        Ir para o conteúdo principal
+    </a>
+
+    <header>
+
+        <div class="barra-acessibilidade" role="group" aria-label="Controles de acessibilidade">
+            <button id="aumentar-fonte" aria-label="Aumentar fonte">A+</button>
+            <button id="diminuir-fonte" aria-label="Diminuir fonte">A-</button>
+        </div>
+
+        <nav aria-label="Navegação principal">
+
+            <a href="index.html">
+                <img src="img/logo.svg"
+                     alt="Vida + Saúde - Página inicial"
+                     width="160"
+                     height="48">
+            </a>
+
+            <ul>
+                <li>
+                    <a href="index.html" aria-current="page">Início</a>
+                </li>
+                <li>
+                    <a href="planos.html">Planos</a>
+                </li>
+                <li>
+                    <a href="contato.html">Contato</a>
+                </li>
+            </ul>
+        </nav>
     
+    </header>
+
+    <main id="conteudo-principal" tabindex="-1">
+
+        <h1>Sua saúde, nossa prioridade</h1>
+
+        <p>
+            A Vida + Saúde oferece planos de saúde para você esua família.
+        </p>
+
+        <figure>
+            <img id="banner" src="img/banner-atendimento.jpg" alt="Profissional de saúde atendendo um paciente" width="600" height="400">
+
+            <figcaption>Atendimento humanizado.</figcaption>
+        </figure>
+
+        <section>
+
+            <h2>Nossos diferenciais</h2>
+
+            <div class="cards">
+                <article class="card">
+                    <h3>Atendimento 24 horas</h3>
+                    <p>Suporte para nossos beneficiários.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Rede credenciada</h3>
+                    <p>Acesso a clínicas e hospitais parceiros.</p>
+                </article>
+
+                <article class="card">
+                    <h3>Planos acessíveis</h3>
+                    <p>Opções para diferentes necessidades.</p>
+                </article>
+            </div>
+        </section>
+
+        <section>
+
+            <h2>Precisa de atendimento?</h2>
+
+            <p>Entre em contato com nossa equipe.</p>
+
+            <a href="contato.html">Solicitar atendimento</a>
+
+        </section>
+    </main>
+
+    <footer>
+
+        <p>Vida + Saúde</p>
+
+        <p>Ouvidoria: <a href="contato.html">Entre em contato</a></p>
+
+        <p>&copy; <span id="ano"></span> Vida + Saúde.</p>
+    </footer>
 </body>
 </html>
