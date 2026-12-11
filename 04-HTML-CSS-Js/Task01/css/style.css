@@ -1,0 +1,295 @@
+:root {
+    --azul: #075985;
+    --verde: #166534;
+    --fundo: #f8fafc;
+    --texto: #1e293b;
+    --branco: #ffffff;
+    --borda: #64748b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Atkinson Hyperlegible", Arial, sans-serif;
+    background-color: var(--fundo);
+    color: var(--texto);
+    line-height: 1.5;
+
+    min-height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    width: 90%;
+    max-width: 70rem;
+    margin: 0 auto;
+    padding: 2rem 0;
+    flex: 1;
+}
+
+p {
+    max-width: 65ch;
+    overflow-wrap: anywhere;
+}
+
+section {
+    margin-top: 2rem;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+h1, h2, h3 {
+    color: var(--azul);
+}
+
+a {
+    color: var(--azul);
+}
+
+.skip-link {
+    position: absolute;
+    top: -200px;
+    left: 1rem;
+
+    background-color: var(--azul);
+    color: var(--branco);
+
+    padding: 0.75rem;
+    z-index: 10;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
+
+:focus-visible {
+    outline: 3px solid #b91c1c;
+    outline-offset: 3px;
+}
+
+header {
+    background-color: var(--branco);
+    border-bottom: 1px solid var(--borda);
+    padding: 1rem;
+}
+
+.barra-acessibilidade {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+}
+
+nav a {
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+nav a[aria-current="page"] {
+    font-weight: bold;
+    text-decoration: underline;
+}
+
+button {
+    background-color: var(--azul);
+    color: var(--branco);
+
+    border: 2px solid var(--azul);
+    border-radius: 5px;
+
+    padding: 0.5rem 1rem;
+
+    min-height: 44px;
+    min-width: 44px;
+
+    font: inherit;
+    cursor: pointer;
+}
+
+button[aria-pressed="true"] {
+    background-color: var(--verde);
+    border-color: var(--verde);
+    text-decoration: underline;
+}
+
+figure {
+    margin: 1rem 0;
+}
+
+figure img {
+    border-radius: 8px;
+}
+
+figcaption {
+    margin-top: 0.5rem;
+}
+
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.card {
+    flex: 1 1 15rem;
+    min-width: 0;
+
+    background-color: var(--branco);
+
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+
+    padding: 1rem;
+}
+
+.tabela-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+caption {
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+th, td {
+    border: 1px solid var(--borda);
+    padding: 0.75rem;
+    text-align: left;
+}
+
+thead {
+    background-color: var(--azul);
+    color: var(--branco);
+}
+
+form {
+    max-width: 40rem;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+input:not([type="radio"]),
+select,
+textarea {
+    width: 100%;
+    min-height: 44px;
+
+    padding: 0.5rem;
+
+    border: 1px solid var(--borda);
+    border-radius: 5px;
+
+    background-color: var(--branco);
+    color: var(--texto);
+
+    font: inherit;
+}
+
+label, legend {
+    font-weight: 600;
+}
+
+fieldset {
+    margin-bottom: 1rem;
+    min-width: 0;
+    border: 1px solid var(--borda);
+}
+
+fieldset label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+textarea {
+    resize: vertical;
+}
+
+footer {
+    background-color: var(--azul);
+    color: var(--branco);
+
+    text-align: center;
+    padding: 1rem;
+}
+
+footer p {
+    margin: 0.5rem auto;
+}
+
+footer a {
+    color: var(--branco);
+}
+
+footer :focus-visible {
+    outline-color: var(--branco);
+}
+
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .acessibilidade {
+        justify-content: center;
+    }
+
+    .cards {
+        flex-direction: column;
+    }
+
+    .card {
+        flex: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
