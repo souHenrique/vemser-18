@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vida + Saúde | Planos</title>
+
+    <link rel="icon" href="img/favicon.svg">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+<body>
+
+     <a href="#conteudo-principal" class="skip-link">
+        Ir para o conteúdo principal
+    </a>
+
+    <header>
+
+        <div class="barra-acessibilidade" role="group" aria-label="Controles de acessibilidade">
+            <button id="aumentar-fonte" aria-label="Aumentar fonte">A+</button>
+            <button id="diminuir-fonte" aria-label="Diminuir fonte">A-</button>
+        </div>
+
+        <nav aria-label="Navegação principal">
+
+            <a href="index.html">
+                <img src="img/logo.svg"
+                     alt="Vida + Saúde - Página inicial"
+                     width="160"
+                     height="48">
+            </a>
+
+            <ul>
+                <li>
+                    <a href="index.html">Início</a>
+                </li>
+                <li>
+                    <a href="planos.html" aria-current="page">Planos</a>
+                </li>
+                <li>
+                    <a href="contato.html">Contato</a>
+                </li>
+            </ul>
+        </nav>
+    
+    </header>
+
+    <main id="conteudo-principal" tabindex="-1">
+
+        <h1>Planos e coberturas</h1>
+
+        <p>Conheça nossas modalidades de planos de saúde.</p>
+
+        <section>
+
+            <h2>Nossos planos</h2>
+
+            <div class="cards">
+
+                <article class="card">
+                    <h3>Individual</h3>
+                    <p>Plano para quem busca proteção individual.</p>
+                    <a href="contato.html">Cotar plano individual</a>
+                </article>
+
+                <article class="card">
+                    <h3>Familiar</h3>
+                    <p>Cuidados para toda a sua família.</p>
+                    <a href="contato.html">Cotar plano familiar</a>
+                </article>
+
+                <article class="card">
+                    <h3>Empresarial</h3>
+                    <p>Plano destinado aos colaboradores de empresas.</p>
+                    <a href="contato.html">Cotar plano empresarial</a>
+                </article>
+
+            </div>
+        </section>
+
+        <section>
+
+            <h2>Prazos de carência</h2>
+
+            <div class="tabela-container" tabindex="0" role="region" aria-label="Tabela de carências">
+
+                <table>
+
+                    <caption>Carências por modalidade de plano</caption>
+
+                    <thead>
+                        <tr>
+                            <th scope="col">Cobertura</th>
+                            <th scope="col">Individual</th>
+                            <th scope="col">Familiar</th>
+                            <th scope="col">Empresarial</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <th scope="row">Consultas</th>
+                            <td>30 dias</td>
+                            <td>30 dias</td>
+                            <td>30 dias</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">Exames</th>
+                            <td>60 dias</td>
+                            <td>60 dias</td>
+                            <td>60 dias</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">Internações</th>
+                            <td>180 dias</td>
+                            <td>180 dias</td>
+                            <td>180 dias</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">Urgência</th>
+                            <td>24 horas</td>
+                            <td>24 horas</td>
+                            <td>24 horas</td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+        
+    </main>
+
+    <footer>
+
+        <p>Vida + Saúde</p>
+
+        <p>Ouvidoria: <a href="contato.html">Entre em contato</a></p>
+
+        <p>&copy; <span id="ano"></span> Vida + Saúde.</p>
+    </footer>
+</body>
+</html>
