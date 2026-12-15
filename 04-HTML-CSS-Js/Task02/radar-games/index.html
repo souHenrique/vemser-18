@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radar Gamer | Jogos grátis</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="cabecalho">
+        <div class="container barra">
+            <a class="marca" href="./">Radar Gamer</a>
+            <div class="acessibilidade" role="group" aria-label="Opções de acessibilidade">
+                <button type="button" id="btn-diminuir-fonte" aria-label="Diminuir fonte">
+                    −A
+                </button>
+
+                <button type="button" id="btn-aumentar-fonte" aria-label="Aumentar fonte">
+                    +A
+                </button>
+
+                <button type="button" id="btn-preto-branco" aria-pressed="false">
+                    Preto e branco
+                </button>
+
+                <button type="button" id="btn-contraste" aria-pressed="false">
+                    Alto contraste
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" id="conteudo" tabindex="-1">
+    <h1>Jogos grátis para resgatar</h1>
+    <p>Confira as ofertas ativas e compartilhe seus achados com os amigos.</p>
+
+    <section aria-labelledby="titulo-vitrine">
+      <h2 id="titulo-vitrine">Ofertas de jogos</h2>
+
+      <div class="controles">
+        <div>
+          <label for="plataforma">Plataforma</label>
+          <select id="plataforma">
+            <option value="">Todas</option>
+            <option value="pc">PC</option>
+            <option value="steam">Steam</option>
+            <option value="epic-games-store">Epic Games Store</option>
+            <option value="gog">GOG</option>
+          </select>
+        </div>
+        <button type="button" id="btn-buscar">Buscar ofertas</button>
+      </div>
+
+      <p id="status" role="status"></p>
+      <div id="lista-jogos" class="cards-grid" aria-busy="false"></div>
+    </section>
+
+    <template id="modelo-card">
+      <article class="card">
+        <img class="capa" alt="" loading="lazy">
+        <div class="card-conteudo">
+          <h3></h3>
+          <p class="plataformas"></p>
+          <p class="descricao"></p>
+          <div class="acoes">
+            <a class="botao oferta" target="_blank" rel="noopener noreferrer">
+              Ver oferta
+            </a>
+            <a class="botao whatsapp" target="_blank" rel="noopener noreferrer">
+              Compartilhar no WhatsApp
+            </a>
+          </div>
+        </div>
+      </article>
+    </template>
+
+    <noscript>Ative o JavaScript para carregar as ofertas de jogos.</noscript>
+  </main>
+
+  <footer class="container rodape">
+    Dados fornecidos pela <a href="https://www.gamerpower.com/">GamerPower</a>.
+  </footer>
+</body>
+</html>
