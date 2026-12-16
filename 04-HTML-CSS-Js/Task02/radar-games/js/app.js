@@ -20,7 +20,7 @@ const fonteMinima = 80;
 const fonteMaxima = 150;
 let tamanhoFonte = 100;
 
-function criarCard(jogo) {
+function criarCard(jogo, priorizarCapa = false) {
     const card = modelo.content.cloneNode(true);
     const capa = card.querySelector('.capa');
     const oferta = card.querySelector('.oferta');
@@ -33,7 +33,13 @@ function criarCard(jogo) {
     card.querySelector('.descricao').textContent = jogo.description;
 
     const urlCapa = jogo.thumbnail || jogo.image;
+
     if (urlCapa) {
+        if (priorizarCapa) {
+            capa.loading = 'eager';
+            capa.fetchPriority = 'high';
+        }
+
         capa.src = urlCapa;
     } else {
         capa.remove();
@@ -63,7 +69,9 @@ function mostrarMaisJogos(moverFoco = false) {
     return;
   }
 
-  const cards = proximosJogos.map(criarCard);
+  const cards = proximosJogos.map((jogo, indice) =>
+        criarCard(jogo, quantidadeExibida === 0 && indice === 0)
+  );
   const primeiroLinkNovo = cards[0].querySelector('.oferta');
 
   lista.append(...cards);
