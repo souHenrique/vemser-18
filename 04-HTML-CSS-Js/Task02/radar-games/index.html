@@ -6,6 +6,12 @@
     <title>Radar Gamer | Jogos grátis</title>
     <meta name="description" content="Encontre ofertas de jogos grátis no Radar Gamer, filtre por plataforma e compartilhe seus achados pelo WhatsApp.">
     <link rel="icon" type="image/png" href="game-controller.ico">
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Ubuntu:wght@400;500;700&amp;display=swap"
+      media="print"
+      onload="this.media='all'"
+    >    
     <link rel="stylesheet" href="css/style.css">
     <script src="js/app.js" defer></script>
 </head>
@@ -14,7 +20,10 @@
 
     <header class="cabecalho">
         <div class="container barra">
-            <a class="marca" href="./">Radar Gamer</a>
+            <a class="marca" href="./">
+              <span class="marca-icone" aria-hidden="true">◎</span>
+              <span>Radar Gamer</span>
+            </a>
             <div class="acessibilidade" role="group" aria-label="Opções de acessibilidade">
                 <button type="button" id="btn-diminuir-fonte" aria-label="−A Diminuir fonte">
                     −A
@@ -36,28 +45,37 @@
     </header>
 
     <main class="container" id="conteudo" tabindex="-1">
-    <h1>Jogos grátis para resgatar</h1>
-    <p>Confira as ofertas ativas e compartilhe seus achados com os amigos.</p>
+      <div class="abertura">
+        <h1>Jogos grátis para resgatar</h1>
+        <p>Encontre ofertas ativas e compartilhe seus achados com os amigos.</p>
+      </div>
 
     <section aria-labelledby="titulo-vitrine">
-      <h2 id="titulo-vitrine">Ofertas de jogos</h2>
+      <div class="vitrine-topo">
+        <h2 id="titulo-vitrine">Ofertas de jogos</h2>
 
-      <div class="controles">
-        <div>
-          <label for="plataforma">Plataforma</label>
-          <select id="plataforma">
-            <option value="">Todas</option>
-            <option value="pc">PC</option>
-            <option value="steam">Steam</option>
-            <option value="epic-games-store">Epic Games Store</option>
-            <option value="gog">GOG</option>
-          </select>
+        <div class="controles">
+          <div class="campo-plataforma">
+            <label for="plataforma">Plataforma</label>
+            <select id="plataforma">
+              <option value="">Todas</option>
+              <option value="pc">PC</option>
+              <option value="steam">Steam</option>
+              <option value="epic-games-store">Epic Games Store</option>
+              <option value="gog">GOG</option>
+            </select>
+          </div>
+          <button type="button" id="btn-buscar">Buscar ofertas</button>
         </div>
-        <button type="button" id="btn-buscar">Buscar ofertas</button>
       </div>
 
       <p id="status" role="status"></p>
       <div id="lista-jogos" class="cards-grid" aria-busy="false"></div>
+      <div class="mais-ofertas">
+        <button type="button" id="btn-ver-mais" aria-controls="lista-jogos" hidden>
+          Ver mais ofertas
+        </button>
+      </div>
     </section>
 
     <template id="modelo-card">

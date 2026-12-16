@@ -10,6 +10,11 @@ const raiz = document.documentElement;
 const btnDiminuirFonte = document.querySelector('#btn-diminuir-fonte');
 const btnAumentarFonte = document.querySelector('#btn-aumentar-fonte');
 const btnPretoBranco = document.querySelector('#btn-preto-branco');
+const btnVerMais = document.querySelector('#btn-ver-mais');
+const quantidadePorVez = 6;
+
+let jogosEncontrados = [];
+let quantidadeExibida = 0;
 
 const fonteMinima = 80;
 const fonteMaxima = 150;
@@ -27,7 +32,7 @@ function criarCard(jogo) {
     card.querySelector('.plataformas').textContent = jogo.platforms;
     card.querySelector('.descricao').textContent = jogo.description;
 
-    const urlCapa = jogo.image || jogo.thumbnail;
+    const urlCapa = jogo.thumbnail || jogo.image;
     if (urlCapa) {
         capa.src = urlCapa;
     } else {
@@ -47,6 +52,33 @@ function criarCard(jogo) {
     return card;
 }
 
+function mostrarMaisJogos(moverFoco = false) {
+  const proximosJogos = jogosEncontrados.slice(
+    quantidadeExibida,
+    quantidadeExibida + quantidadePorVez
+  );
+
+  if (proximosJogos.length === 0) {
+    btnVerMais.hidden = true;
+    return;
+  }
+
+  const cards = proximosJogos.map(criarCard);
+  const primeiroLinkNovo = cards[0].querySelector('.oferta');
+
+  lista.append(...cards);
+  quantidadeExibida += proximosJogos.length;
+
+  mensagemStatus.textContent =
+    `Mostrando ${quantidadeExibida} de ${jogosEncontrados.length} ofertas.`;
+
+  if (moverFoco) {
+    primeiroLinkNovo.focus();
+  }
+
+  btnVerMais.hidden = quantidadeExibida >= jogosEncontrados.length;
+}
+
 async function buscarJogos() {
     const url = new URL(API);
     url.searchParams.set('type', 'game');
@@ -59,6 +91,9 @@ async function buscarJogos() {
     btnBuscar.disabled = true;
     plataforma.disabled = true;
     lista.setAttribute('aria-busy', 'true');
+    jogosEncontrados = [];
+    quantidadeExibida = 0;
+    btnVerMais.hidden = true;
     lista.replaceChildren();
     mensagemStatus.textContent = 'Buscando ofertas…';
 
@@ -80,12 +115,14 @@ async function buscarJogos() {
             throw new Error('Formato inesperado na resposta da API');
         }
 
-        const cards = jogos.slice(0, 12).map(criarCard);
-        lista.replaceChildren(...cards);
+        jogosEncontrados = jogos;
 
-        mensagemStatus.textContent = cards.length
-            ? `Ofertas exibidas: ${cards.length}.`
-            : 'Nenhuma oferta ativa para esta plataforma.';
+        if (jogosEncontrados.length === 0) {
+            mensagemStatus.textContent = 'Nenhuma oferta ativa para esta plataforma.';
+        } else {
+            mostrarMaisJogos();
+        }
+
     } catch (erro) {
         console.error('Erro ao consultar a GamerPower:', erro);
         mensagemStatus.textContent = 'Não foi possível carregar as ofertas. Tente novamente.';
@@ -97,6 +134,7 @@ async function buscarJogos() {
 }
 
 btnBuscar.addEventListener('click', buscarJogos);
+btnVerMais.addEventListener('click', () => mostrarMaisJogos(true));
 
 btnContraste.addEventListener('click', () => {
   const ativo = document.body.classList.toggle('alto-contraste');
