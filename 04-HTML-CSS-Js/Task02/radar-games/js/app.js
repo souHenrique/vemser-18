@@ -41,7 +41,7 @@ function criarCard(jogo) {
     whatsapp.href = `https://wa.me/?text=${encodeURIComponent(mensagem)}`;
     whatsapp.setAttribute(
         'aria-label',
-        `Compartilhar ${jogo.title} no WhatsApp (nova aba)`
+        `Compartilhar no WhatsApp: ${jogo.title} (nova aba)`
     );
 
     return card;
