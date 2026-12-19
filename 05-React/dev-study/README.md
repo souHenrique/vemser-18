@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# DevStudy
 
-## Getting Started
+Mini site educacional do Vem Ser DBC sobre TypeScript, React e Next.js. As páginas reúnem explicações em português, exemplos de código e referências para aprofundar cada tema.
 
-First, run the development server:
+## Conteúdo
+
+| Rota | O que você encontra |
+| --- | --- |
+| `/` | Página inicial com os cards de estudo |
+| `/typescript` | Transpilação de TypeScript para JavaScript, com exemplos e comandos |
+| `/react` | Estrutura de um projeto React com Vite, React DOM e roteamento com React Router |
+| `/nextjs` | App Router, Pages Router, Server Components e Client Components, com um contador interativo |
+
+## Como rodar localmente
+
+Com Node.js 22.13 ou mais recente e npm instalados, execute na raiz do repositório:
 
 ```bash
+cd 05-React/dev-study
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abra o [DevStudy no navegador](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Comando | Uso |
+| --- | --- |
+| `npm run dev` | Inicia o servidor de desenvolvimento |
+| `npm run lint` | Verifica o código com ESLint |
+| `npm run build` | Gera o build de produção |
+| `npm start` | Executa o build de produção após `npm run build` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Aparência e acessibilidade
 
-## Learn More
+- O botão de sol e lua no cabeçalho alterna entre os modos claro e escuro.
+- O botão flutuante de acessibilidade abre os controles **A−**, **A+** e **Alto contraste**. A escala de fonte vai de 75% a 200%.
+- O link **Ir para o conteúdo principal** aparece ao receber foco pelo teclado.
+- As preferências de tema, fonte e contraste são salvas no navegador.
 
-To learn more about Next.js, take a look at the following resources:
+## Estrutura do projeto
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `app/` contém as quatro rotas do App Router, o layout compartilhado e os estilos globais.
+- `components/` reúne o cabeçalho, o rodapé, os cards, os blocos de código e os controles interativos.
+- `data/topics.ts` reúne os dados usados pelos cards da página inicial.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+O projeto usa Next.js, React, TypeScript, Tailwind CSS e React Icons.

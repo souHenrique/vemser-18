@@ -2,9 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
-  /* config options here */
+  agentRules: false,
   experimental: {
-    agentFeedback: true,
+    agentUpgrade: false,
   },
   cacheComponents: true,
   partialPrefetching: true,
