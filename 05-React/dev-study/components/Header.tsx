@@ -1,5 +1,6 @@
 import Link from "next/link";
 import NavLink from "@/components/NavLink";
+import ThemeSelector from "@/components/ThemeSelector";
 
 export default function Header() {
     return (
@@ -7,18 +8,17 @@ export default function Header() {
       <div
         className="
           mx-auto flex max-w-6xl
-          flex-col items-start gap-3
+          flex-wrap items-center justify-center gap-3
           px-4 py-4
           sm:px-6
-          md:flex-row md:flex-wrap md:items-center
-          md:justify-between
-          lg:px-8
+          lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]
+          lg:px-8 lg:[&>nav+*]:justify-self-end
         "
       >
         <Link
           href="/"
           className="
-            inline-flex min-h-11 items-center
+            inline-flex min-h-11 items-center lg:justify-self-start
             rounded-md text-2xl font-bold
             text-accent hover:underline
           "
@@ -29,7 +29,7 @@ export default function Header() {
         <nav aria-label="Navegação principal">
           <ul
             className="
-              flex flex-wrap items-center
+              flex flex-wrap items-center justify-center
               gap-1 sm:gap-2
             "
           >
@@ -56,6 +56,8 @@ export default function Header() {
             </li>
           </ul>
         </nav>
+        
+        <ThemeSelector />
       </div>
     </header>
   );

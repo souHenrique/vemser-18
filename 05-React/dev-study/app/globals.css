@@ -15,6 +15,22 @@
   --color-focus: #facc15;
 }
 
+html[data-theme="light"]:not([data-high-contrast]) {
+  color-scheme: light;
+  --color-background: #f8fafc;
+  --color-surface: #ffffff;
+  --color-foreground: #0f172a;
+  --color-muted: #334155;
+  --color-primary: #1d4ed8;
+  --color-accent: #1e40af;
+  --color-action: #1d4ed8;
+  --color-action-hover: #1e40af;
+  --color-control: #e2e8f0;
+  --color-control-hover: #cbd5e1;
+  --color-outline: #64748b;
+  --color-focus: #1d4ed8;
+}
+
 html[data-high-contrast] {
   --color-background: #000;
   --color-surface: #121212;

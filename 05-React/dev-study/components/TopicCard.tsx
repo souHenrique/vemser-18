@@ -1,4 +1,12 @@
 import Link from "next/link";
+import type { IconType } from "react-icons";
+import { SiNextdotjs, SiReact, SiTypescript } from "react-icons/si";
+
+const topicIcons: Partial<Record<string, IconType>> = {
+  "/typescript": SiTypescript,
+  "/react": SiReact,
+  "/nextjs": SiNextdotjs,
+};
 
 interface TopicCardProps {
     title: string;
@@ -13,6 +21,7 @@ export default function TopicCard({
   href,
   abbreviation
 }: TopicCardProps) {
+  const Icon = topicIcons[href];
   return (
     <article
       className="
@@ -24,13 +33,9 @@ export default function TopicCard({
     >
       <span
         aria-hidden="true"
-        className="
-          mb-4 w-fit rounded-lg
-          bg-action px-3 py-2
-          font-bold text-white
-        "
+        className="mb-4 grid size-12 place-items-center rounded-lg border border-outline bg-background text-primary"
       >
-        {abbreviation}
+        {Icon ? <Icon className="size-7" /> : abbreviation}
       </span>
 
       <h3 className="mb-3 text-xl font-bold sm:text-2xl">
