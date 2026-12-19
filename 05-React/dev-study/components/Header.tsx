@@ -10,7 +10,7 @@ export default function Header() {
           flex-col items-start gap-3
           px-4 py-4
           sm:px-6
-          md:flex-row md:items-center
+          md:flex-row md:flex-wrap md:items-center
           md:justify-between
           lg:px-8
         "

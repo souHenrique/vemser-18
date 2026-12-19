@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
+import AccessibilityControls from "@/components/AccessibilityControls";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SkipLink from "@/components/SkipLink";
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
         </main>
 
         <Footer />
+        <AccessibilityControls />
       </body>
     </html>
   );

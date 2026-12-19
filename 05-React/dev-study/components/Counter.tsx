@@ -51,9 +51,9 @@ export default function Counter({ initialValue }: CounterProps) {
             className="
                 min-h-11 rounded-lg
                 border border-outline
-                bg-slate-800 px-5 py-3
+                bg-control px-5 py-3
                 font-medium text-white
-                hover:bg-slate-700
+                hover:bg-control-hover
             "
             >
             Diminuir
@@ -65,9 +65,9 @@ export default function Counter({ initialValue }: CounterProps) {
             className="
                 min-h-11 rounded-lg
                 border border-outline
-                bg-slate-800 px-5 py-3
+                bg-control px-5 py-3
                 font-medium text-white
-                hover:bg-slate-700
+                hover:bg-control-hover
             "
             >
             Reiniciar
